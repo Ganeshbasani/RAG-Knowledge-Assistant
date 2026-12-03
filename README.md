@@ -1,8 +1,4 @@
 
-<p align="center">
-  <img src="assets/rag-hero.gif" alt="TrustAware RAG Knowledge Assistant" width="100%">
-</p>
-
 <h1 align="center">TrustAware RAG Knowledge Assistant</h1>
 
 <p align="center">
@@ -109,7 +105,7 @@ The system is designed to reduce hallucinations by prioritizing document-grounde
 </p>
 
 <p align="center">
-  <img src="Screenshots/Screenshot%202026-11-23%20010347.png" width="100%" alt="TrustAware RAG Main Application Interface">
+  <img src="rag-knowledge-assistant-main/Screenshots/Screenshot%202026-11-23%20010347.png" width="100%" alt="TrustAware RAG Main Application Interface">
 </p>
 
 <p align="center">
@@ -117,7 +113,7 @@ The system is designed to reduce hallucinations by prioritizing document-grounde
 </p>
 
 <p align="center">
-  <img src="Screenshots/Screenshot%202026-11-23%20010354.png" width="100%" alt="Document Processing Interface">
+  <img src="rag-knowledge-assistant-main/Screenshots/Screenshot%202026-11-23%20010354.png" width="100%" alt="Document Processing Interface">
 </p>
 
 <p align="center">
@@ -125,7 +121,7 @@ The system is designed to reduce hallucinations by prioritizing document-grounde
 </p>
 
 <p align="center">
-  <img src="Screenshots/Screenshot%202026-11-23%20010842.png" width="100%" alt="AI Question Answering Interface">
+  <img src="rag-knowledge-assistant-main/Screenshots/Screenshot%202026-11-23%20010842.png" width="100%" alt="AI Question Answering Interface">
 </p>
 
 <p align="center">
@@ -133,7 +129,7 @@ The system is designed to reduce hallucinations by prioritizing document-grounde
 </p>
 
 <p align="center">
-  <img src="Screenshots/Screenshot%202026-11-23%20010917.png" width="100%" alt="Grounded Responses and Source Citations">
+  <img src="rag-knowledge-assistant-main/Screenshots/Screenshot%202026-11-23%20010917.png" width="100%" alt="Grounded Responses and Source Citations">
 </p>
 
 ---
@@ -329,30 +325,22 @@ Built a TrustAware Retrieval-Augmented Generation application using Python and F
 
 ```text
 RAG-Knowledge-Assistant/
-│
 ├── README.md
-├── assets/
-│   └── rag-hero.gif
-│
-├── Screenshots/
-│   ├── Screenshot 2026-11-23 010347.png
-│   ├── Screenshot 2026-11-23 010354.png
-│   ├── Screenshot 2026-11-23 010842.png
-│   └── Screenshot 2026-11-23 010917.png
-│
-├── rag-knowledge-assistant-main/
-│   ├── src/
-│   ├── tests/
-│   ├── evals/
-│   ├── docs/
-│   ├── .env.example
-│   ├── pyproject.toml
-│   └── Dockerfile
-│
-└── LICENSE
+├── Dockerfile
+├── render.yaml
+├── PRODUCTION_ARCHITECTURE.md
+├── RAG_EVALUATION_STRATEGY.md
+└── rag-knowledge-assistant-main/
+    ├── src/rag_assistant/
+    ├── tests/fixtures/eval/
+    ├── docs/
+    ├── Screenshots/
+    ├── .env.example
+    ├── pyproject.toml
+    └── LICENSE
 ```
 
-*Illustrative structure: actual repository contents may include additional files and directories.*
+See the [architecture notes](PRODUCTION_ARCHITECTURE.md), [evaluation strategy](RAG_EVALUATION_STRATEGY.md), and [security and performance report](SECURITY_AND_PERFORMANCE_REPORT.md) for design context.
 
 ---
 
@@ -371,7 +359,7 @@ Potential areas for further development:
 
 ## 📜 License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](rag-knowledge-assistant-main/LICENSE) file for details.
 
 ---
 
