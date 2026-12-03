@@ -16,7 +16,7 @@ def test_full_query_flow():
     response = client.post("/ingest", json=ingest_payload)
     assert response.status_code == 201
 
-    query = client.post("/query", json={"question": "What does RAG mean?", "top_k": 3})
+    query = client.post("/query", json={"question": "According to my documents, What does RAG mean?", "top_k": 3})
     assert query.status_code == 200
     data = query.json()
     assert data["count"] >= 1
@@ -38,7 +38,7 @@ def test_semantic_endpoint_with_local_provider():
     query = client.post(
         "/query/semantic",
         json={
-            "question": "What is RAG?",
+            "question": "According to my documents, What is RAG?",
             "top_k": 3,
             "embedding_provider": "local",
             "local_dimensions": 24,
@@ -66,7 +66,7 @@ def test_semantic_endpoint_with_local_tfidf_provider():
     query = client.post(
         "/query/semantic",
         json={
-            "question": "How can embeddings be generated?",
+            "question": "According to my documents, How can embeddings be generated?",
             "top_k": 2,
             "embedding_provider": "local_tfidf",
             "local_dimensions": 64,
@@ -94,7 +94,7 @@ def test_query_onnx_provider_requires_existing_model():
     query = client.post(
         "/query/semantic",
         json={
-            "question": "How does ONNX work?",
+            "question": "According to my documents, How does ONNX work?",
             "top_k": 2,
             "embedding_provider": "onnx_local",
             "embedding_model": "/tmp/does-not-exist/model.onnx",

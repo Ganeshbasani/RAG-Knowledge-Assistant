@@ -83,8 +83,9 @@ def test_extractive_fallback_maps_qualification_to_education_terms():
 def test_general_answer_prompt_does_not_force_irrelevant_document_evidence():
     system, user = _build_messages("What is RAG?", [], [])
 
-    assert "answer helpfully from model knowledge" in system
-    assert "label it as general knowledge" in system
+    assert "using your model knowledge" in system
+    assert "Do not add citations" in system
+    assert "Never claim that you read or verified" in system
     assert "What is RAG?" in user
 
 
@@ -148,7 +149,7 @@ def api_client(monkeypatch, tmp_path):
 def test_api_streaming_query_events(api_client):
     client, _ = api_client
     client.post("/ingest", json={"source_id": "doc", "content": "The remote work policy allows three days a week."})
-    response = client.post("/query", json={"question": "How many remote days?", "stream": True})
+    response = client.post("/query", json={"question": "According to my documents, how many remote days?", "stream": True})
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/event-stream")
     events = [json.loads(line[len("data: "):]) for line in response.text.split("\n\n")

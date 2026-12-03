@@ -79,7 +79,7 @@ def test_document_listing_and_grounded_query(monkeypatch, tmp_path):
     assert docs.json()["count"] == 1
 
     query = client.post("/query", json={
-        "question": "How many days of annual leave do employees receive?",
+        "question": "According to my documents, How many days of annual leave do employees receive?",
         "retrieval": "hybrid",
         "embedding_provider": "local",
         "reranker": "term_overlap",
@@ -94,7 +94,7 @@ def test_document_listing_and_grounded_query(monkeypatch, tmp_path):
     assert "18 days" in payload["answer"]
 
     unknown = client.post("/query", json={
-        "question": "What is the relocation allowance?",
+        "question": "According to my documents, What is the relocation allowance?",
         "retrieval": "tfidf",
         "embedding_provider": "local",
         "reranker": "term_overlap",
@@ -122,6 +122,9 @@ def test_general_question_uses_model_when_no_documents_match(monkeypatch, tmp_pa
         provider = "stub"
         model = "test-model"
 
+        def close(self):
+            pass
+
         def generate(self, question, context, citations):
             assert context == []
             assert citations == []
@@ -134,8 +137,9 @@ def test_general_question_uses_model_when_no_documents_match(monkeypatch, tmp_pa
 
     assert response.status_code == 200
     assert "combines retrieval" in response.json()["answer"]
-    assert response.json()["knowledge_gap"] is True
-    assert any("general model knowledge" in warning for warning in response.json()["warnings"])
+    assert response.json()["knowledge_gap"] is False
+    assert response.json()["grounded"] is False
+    assert response.json()["citations"] == []
 
 
 def test_file_upload_txt(monkeypatch, tmp_path):
@@ -195,7 +199,7 @@ def test_readable_pdf_upload_index_retrieval_and_citation(monkeypatch, tmp_path)
     assert document["chunks"] == uploaded["chunks_indexed"]
 
     response = client.post("/query", json={
-        "question": "How many apple trees are in the north orchard?",
+        "question": "According to my documents, How many apple trees are in the north orchard?",
         "retrieval": "hybrid",
         "embedding_provider": "local",
     })
@@ -208,7 +212,7 @@ def test_readable_pdf_upload_index_retrieval_and_citation(monkeypatch, tmp_path)
     assert any("48 apple trees" in chunk["text"] for chunk in result["context"])
     assert client.get("/stats").json()["embedding_chunks_indexed"] >= uploaded["chunks_indexed"]
     unrelated = client.post("/query", json={
-        "question": "What is the lunar landing budget?",
+        "question": "According to my documents, What is the lunar landing budget?",
         "retrieval": "hybrid",
         "embedding_provider": "local",
     })

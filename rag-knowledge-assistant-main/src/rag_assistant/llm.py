@@ -122,17 +122,19 @@ def extractive_fallback(question: str, context: list[dict[str, Any]], max_senten
     scored: list[tuple[float, str, int]] = []
     for source_index, item in enumerate(context, start=1):
         text = re.sub(r"\s*\[PAGE\s+\d+\]\s*", " ", item.get("text", "")).strip()
+        explicit_summary = False
         if summary_intent:
             # Resume and report uploads often contain contact details before the
             # useful summary. Prefer an explicitly labeled summary section.
             section = re.search(
                 r"(?:PROFESSIONAL\s+SUMMARY|EXECUTIVE\s+SUMMARY|SUMMARY|PROFILE)\s*"
-                r"(.*?)(?=\b(?:SKILLS|WORK\s+EXPERIENCE|EXPERIENCE|EDUCATION|PROJECTS|CERTIFICATES)\b|$)",
+                r"(.*?)(?=\b(?-i:SKILLS|WORK\s+EXPERIENCE|EXPERIENCE|EDUCATION|PROJECTS|CERTIFICATES)\b|$)",
                 text,
                 re.IGNORECASE | re.DOTALL,
             )
             if section:
                 text = section.group(1).strip()
+                explicit_summary = True
         for sentence in re.split(r"(?<=[.!?])\s+|[\r\n]+", text):
             sentence = sentence.strip()
             if not sentence:
@@ -143,7 +145,7 @@ def extractive_fallback(question: str, context: list[dict[str, Any]], max_senten
             overlap = len(question_terms & terms) / max(1, len(question_terms))
             length_penalty = min(len(sentence) / 500.0, 1.0)
             score = overlap + (0.15 * (1.0 - length_penalty))
-            if overlap > 0 or (summary_intent and len(sentence) >= 40):
+            if overlap > 0 or (summary_intent and len(sentence) >= (15 if explicit_summary else 40)):
                 scored.append((score, sentence, source_index))
     scored.sort(key=lambda item: item[0], reverse=True)
     selected: list[str] = []

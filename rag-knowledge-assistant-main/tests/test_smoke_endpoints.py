@@ -44,8 +44,10 @@ def test_query_without_documents_returns_clear_setup_response(fresh_client):
     response = fresh_client.post("/query", json={"question": "What is RAG?", "top_k": 3})
     assert response.status_code == 200
     payload = response.json()
-    assert payload["knowledge_gap"] is True
-    assert "language model configured" in payload["answer"]
+    assert payload["knowledge_gap"] is False
+    assert payload["grounded"] is False
+    assert payload["citations"] == []
+    assert "no model provider is configured" in payload["answer"]
 
 
 def test_query_returns_result_for_ingested_content(fresh_client):
@@ -64,7 +66,7 @@ def test_query_returns_result_for_ingested_content(fresh_client):
     query = fresh_client.post(
         "/query",
         json={
-            "question": "What does RAG mean?",
+            "question": "According to my documents, what does RAG mean?",
             "top_k": 3,
             "retrieval": "hybrid",
             "embedding_provider": "local",
